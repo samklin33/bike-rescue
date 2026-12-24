@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>補車俠</title>
+<meta name="claude:search" content="補車俠是一個瀏覽器街機小遊戲：開著披紅披風的藍色小發財，在卡通版台北到處搬公共單車。早上住宅區沒車、公司塞爆，傍晚反過來，中間還有雷陣雨、機車瀑布和垃圾車。一局約三分半，撐到收工就能拿到考績。地圖和數字都是虛構的，不是即時資料，也不是官方遊戲。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e0342b">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="遊戲畫面"></canvas>
+
+<div id="hud" hidden>
+  <div class="patience">
+    <canvas id="face" width="96" height="96" aria-hidden="true"></canvas>
+    <div class="pbox"><b>市民耐心</b><div class="pbar" id="pbar" role="meter" aria-label="市民耐心" aria-valuemin="0" aria-valuemax="100"><i id="pfill"></i></div></div>
+  </div>
+  <div class="clock"><b id="time">07:00</b><span id="phase">早八地獄</span><i class="day"><i id="day"></i></i></div>
+  <div class="score"><b id="score">0</b><span id="best">最高 0</span></div>
+  <div class="btns">
+    <button id="snd" type="button" aria-label="開啟聲音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="on" d="M16 8q3 4 0 8M19 5q5 7 0 14"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+    <button id="pause" type="button" aria-label="暫停"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M17 4v16"/></svg></button>
+  </div>
+  <div class="led" id="led" role="status"><span id="ledtxt"></span></div>
+</div>
+<button id="dash" type="button" hidden aria-label="按喇叭衝刺"><span>叭</span><small>衝刺</small></button>
+<div id="tip" hidden></div>
+
+<section id="title" class="screen">
+  <div class="poster">
+    <h1><span>補</span><span>車</span><span>俠</span></h1>
+    <canvas id="hero" aria-hidden="true"></canvas>
+    <p class="lead">全台北的公共單車都停錯地方。<br>你有一台小發財，跟一條披風。</p>
+    <ul class="how">
+      <li><i class="k blue"></i><span><b>藍色站</b>塞爆了，開進圈圈把車搬走</span></li>
+      <li><i class="k red"></i><span><b>紅色站</b>沒車了，開進圈圈把車放下</span></li>
+      <li><i class="k yel"></i><span id="ctrl"></span></li>
+    </ul>
+    <button id="start" class="go" type="button">發動！</button>
+    <p class="fine">一局約 3 分半。地圖和數字都是掰的，不是即時資料，也不是官方遊戲。</p>
+  </div>
+</section>
+
+<section id="paused" class="screen" hidden>
+  <div class="poster small">
+    <h2>紅燈，等一下</h2>
+    <p class="lead">市民暫時不會生氣。</p>
+    <button id="resume" class="go" type="button">綠燈了</button>
+    <button id="quit" class="plain" type="button">重新開始</button>
+  </div>
+</section>
+
+<section id="end" class="screen" hidden>
+  <div class="receipt">
+    <header><small id="r-kind">今日考績單</small><h2 id="r-title"></h2></header>
+    <p id="r-line"></p>
+    <dl id="r-list"></dl>
+    <div class="total"><span>得分</span><b id="r-score"></b><div id="stamp" aria-hidden="true"></div></div>
+    <p id="r-best" class="newbest"></p>
+    <button id="again" class="go" type="button">再跑一天</button>
+    <p class="fine">以上數字純屬虛構，如有雷同，你可能住台北。</p>
+  </div>
+</section>
+
+<script src="js/sim.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
